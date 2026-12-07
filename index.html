@@ -3,16 +3,16 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>管理会社変更シミュレーター</title>
+<title>お悩み解決・IFC相性診断</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=20261113-5">
+<link rel="stylesheet" href="style.css?v=20261207-1">
 </head>
 <body>
 <div class="wrap">
   <header class="site-head">
     <img class="logo" src="ifc-logo.png" alt="IFC Corporation" width="498" height="188">
-    <span class="tag">賃貸経営 かんたん診断（約1分）</span>
+    <span class="tag">IFC相性診断（約1分）</span>
   </header>
 
   <!-- ===== P1 TOP ===== -->
@@ -21,9 +21,9 @@
       <div class="top">
         <img class="top-illust" src="top-illust.png" alt="管理会社について考えるオーナー様のイラスト" width="480" height="562">
         <div>
-          <p class="catch">管理会社の変更って、実はカンタンです。</p>
-          <h1>管理会社変更<br>シミュレーター</h1>
-          <p class="lead">いまの管理会社に<br class="sp-only">不満や不安はありませんか？<br>いくつかの質問に答えるだけで、<br>IFCに変更した場合の流れや<br class="sp-only">サポート内容をご案内します。</p>
+          <p class="catch">3つの質問で、IFCとの相性がわかります。</p>
+          <h1>お悩み解決・<br>IFC相性診断</h1>
+          <p class="lead">賃貸経営に<br class="sp-only">お悩みや不安はありませんか？<br>いくつかの質問に答えるだけで、<br>IFCでの解決方法や<br class="sp-only">サポート内容をご案内します。</p>
         </div>
       </div>
       <!-- たとえば、こんなお悩み（STEP1のお悩みから3つ） -->
@@ -55,13 +55,13 @@
     </div>
   </section>
 
-  <!-- ===== P2 STEP1 お悩み ===== -->
+  <!-- ===== P2 STEP1 現在の状況 ===== -->
   <section class="screen" id="p2">
     <div class="card narrow">
       <div class="steps" data-step="1"></div>
-      <h2 class="q">現在のお悩みを選んでください<small>（複数選択可）</small></h2>
-      <p class="q-sub">あてはまるものをすべてお選びください。</p>
-      <div id="concernList"></div>
+      <h2 class="q">現在の状況を教えてください</h2>
+      <p class="q-sub">あてはまるものを1つお選びください。</p>
+      <div id="manageList"></div>
       <div class="btn-row">
         <button class="btn btn-ghost" data-go="p1">戻る</button>
         <button class="btn btn-primary" id="toP3" data-go="p3" disabled>次へ<span class="arrow">›</span></button>
@@ -69,13 +69,13 @@
     </div>
   </section>
 
-  <!-- ===== P3 STEP2 管理状況 ===== -->
+  <!-- ===== P3 STEP2 お悩み（STEP1の状況に合わせて絞り込み） ===== -->
   <section class="screen" id="p3">
     <div class="card narrow">
       <div class="steps" data-step="2"></div>
-      <h2 class="q">現在の管理状況を教えてください</h2>
-      <p class="q-sub">あてはまるものを1つお選びください。</p>
-      <div id="manageList"></div>
+      <h2 class="q">現在のお悩みや<br class="sp-only">これから不安なことを<br class="sp-only">選んでください<small>（複数選択可）</small></h2>
+      <p class="q-sub">あてはまるものをすべてお選びください。</p>
+      <div id="concernList"></div>
       <div class="btn-row">
         <button class="btn btn-ghost" data-go="p2">戻る</button>
         <button class="btn btn-primary" id="toP4" data-go="p4" disabled>次へ<span class="arrow">›</span></button>
@@ -94,16 +94,8 @@
         <div class="types" id="typeList"></div>
       </div>
       <div class="field">
-        <p class="field-label">築年数</p>
-        <div class="select-wrap"><select id="age"><option value="">選択してください</option></select></div>
-      </div>
-      <div class="field">
-        <p class="field-label">戸数</p>
-        <div class="select-wrap"><select id="units"><option value="">選択してください</option></select></div>
-      </div>
-      <div class="field">
-        <p class="field-label">エリア</p>
-        <div class="select-wrap"><select id="area"><option value="">選択してください</option></select></div>
+        <p class="field-label">物件はいつ取得されましたか</p>
+        <div class="types" id="timingList"></div>
       </div>
       <div class="btn-row">
         <button class="btn btn-ghost" data-go="p3">戻る</button>
@@ -234,9 +226,9 @@
       </div>
       <div class="tel-box">
         <p>お急ぎの方はお電話でも<br class="sp-only">ご相談いただけます</p>
-        <a href="tel:03-5775-5678">
+        <a href="tel:0120-250-777">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.57 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.6a1 1 0 01-.25 1z"/></svg>
-          03-5775-5678
+          0120-250-777
         </a>
         <small>受付時間 9:00〜18:00<br class="sp-only">（定休日：水曜・日曜）</small>
       </div>
@@ -251,6 +243,6 @@
 
 <div class="mock-toast" id="toast"></div>
 
-<script src="script.js?v=20261113-5"></script>
+<script src="script.js?v=20261207-1"></script>
 </body>
 </html>

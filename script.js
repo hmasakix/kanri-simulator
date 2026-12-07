@@ -9,16 +9,20 @@ const ICON = {
   people: '<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="9" cy="8" r="3.5"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3.5 3-6 7-6s7 2.5 7 6M16 14c3 0 6 2 6 5"/></svg>'
 };
 
+// お悩み（STEP2）：仕様書v02の②。no は仕様書の番号、point は点数
 const CONCERNS = [
-  { id: 'vacancy',   label: '空室がなかなか埋まらない',     icon: 'building', point: 15, solve: '空室に対して、募集戦略の見直しと改善提案を行います' },
-  { id: 'proposal',  label: '管理会社から提案がない',       icon: 'chat',     point: 10, solve: '専任担当が物件の状況を定期的に分析し、空室対策や収益改善策をこちらからご提案します' },
-  { id: 'rent',      label: '家賃が下がり続けている',       icon: 'yen',      point: 12, solve: '周辺の相場や需要を調査し、適正な家賃設定と家賃を維持するための改善策をご提案します' },
-  { id: 'staff',     label: '担当者の対応に不満がある',     icon: 'person',   point: 10, solve: '専任担当がオーナー様の窓口となり、迅速なご連絡と定期的なご報告で安心してお任せいただけます' },
-  { id: 'building',  label: '建物が古く、修繕が不安',       icon: 'tool',     point: 8, solve: '建物の状態を診断し、長期修繕計画をご提案します' },
-  { id: 'cost',      label: '修繕費やコストが高い気がする', icon: 'calc',     point: 8, solve: '修繕費の見直しやコスト削減のアドバイスをします' },
-  { id: 'inherit',   label: '相続や資産活用の相談がしたい', icon: 'people',   point: 5, solve: '相続や資産活用の専門家と連携し、トータルでサポートします' }
+  { no: 1,  id: 'vacancy',     label: '空室がなかなか埋まらない',         icon: 'building', point: 13, solve: '空室に対して、募集戦略の見直しと改善提案を行います' },
+  { no: 2,  id: 'vacancyWorry',label: '空室が埋まるのかどうか｜不安',       icon: 'building', point: 15, solve: '周辺の需要や競合物件を調査し、入居が決まりやすい募集条件をご提案します' },
+  { no: 3,  id: 'proposal',    label: '管理会社から提案がない',           icon: 'chat',     point: 17, solve: '専任担当が物件の状況を定期的に分析し、空室対策や収益改善策をこちらからご提案します' },
+  { no: 4,  id: 'rent',        label: '家賃が下がり続けている',           icon: 'yen',      point: 12, solve: '周辺の相場や需要を調査し、適正な家賃設定と家賃を維持するための改善策をご提案します' },
+  { no: 5,  id: 'rentUp',      label: '家賃が上がらない',                 icon: 'yen',      point: 7,  solve: '周辺の相場や物件の魅力を見直し、家賃アップにつながる改善策をご提案します' },
+  { no: 6,  id: 'staff',       label: '担当者の対応に不満がある',         icon: 'person',   point: 19, solve: '専任担当がオーナー様の窓口となり、迅速なご連絡と定期的なご報告で安心してお任せいただけます' },
+  { no: 7,  id: 'staffChange', label: '担当者が変わり｜意思疎通が難しい',   icon: 'person',   point: 20, solve: '担当者が変わらないのがIFCの強みです。同じ担当が、長くオーナー様の窓口としてお付き合いします' },
+  { no: 8,  id: 'repairCost',  label: '修繕費用が｜どのくらいかかるのか｜不安', icon: 'tool',   point: 12, solve: '建物の状態を診断し、修繕費用の目安と長期修繕計画をご提案します' },
+  { no: 9,  id: 'cost',        label: '修繕費やコストが｜高い気がする',     icon: 'calc',     point: 10, solve: '修繕費の見直しやコスト削減のアドバイスをします' },
+  { no: 10, id: 'inherit',     label: '相続や資産活用の｜相談がしたい',     icon: 'people',   point: 14, solve: '相続や資産活用の専門家と連携し、トータルでサポートします' }
 ];
-const OTHER_POINT = 5;
+const OTHER_POINT = 10; // 11 その他（自由入力）
 // 結果画面「スタッフからひとこと」（見出しは「IFCスタッフ　〇〇より」。title があればそちらを使う）
 const STAFF = [
   { img: 'staff-1.png', side: 'staff-side-1.png', name: '矢嶋', title: 'IFC代表取締役' },
@@ -37,16 +41,19 @@ const STAFF_MESSAGES = {
   proposal: 'これからは私たちから改善策をご提案します。物件のことを気軽にご相談ください。',
   rent:     '周辺の相場をしっかり調べて、家賃を守るための方法をご提案します。',
   staff:    'オーナー様からのご連絡には、専任の担当がすぐにお応えします。ご安心ください。',
-  building: '建物の状態を確認して、無理のない修繕計画を一緒に考えます。',
+  vacancyWorry: '地域の需要を一緒に確認して、安心して募集を始められるようにサポートします。',
+  rentUp:   '相場や設備を見直して、家賃を上げられる余地がないか一緒に探しましょう。',
+  staffChange: '担当が変わらないのがIFCの強みです。物件のことを、ずっと同じ担当がお手伝いします。',
+  repairCost: '建物の状態を確認して、無理のない修繕計画を一緒に考えます。',
   cost:     '修繕費やコストに無駄がないか、一つずつ一緒に見直していきましょう。',
   inherit:  '相続や資産活用のご相談も、専門家と連携してしっかりサポートします。',
   general:  'オーナー様のお悩みに合わせて、最適な方法をご提案します。まずはお気軽にご相談ください。'
 };
 // 「IFCがご提供できること」5項目（上から順）と、関係するお悩み
 const OFFER_MAP = [
-  ['vacancy'],                    // 空室改善提案・募集力強化
-  ['proposal', 'rent', 'staff', 'cost'], // 収益改善のご提案
-  ['building', 'cost'],           // 建物管理・修繕計画のサポート
+  ['vacancy', 'vacancyWorry'],    // 空室改善提案・募集力強化
+  ['proposal', 'rent', 'rentUp', 'staff', 'staffChange', 'cost'], // 収益改善のご提案
+  ['repairCost', 'cost'],         // 建物管理・修繕計画のサポート
   ['rent'],                       // 滞納保証・家賃保証で安心
   ['inherit']                     // 相続・資産活用の相談対応
 ];
@@ -54,20 +61,26 @@ const OTHER_SOLVE = 'ご相談内容に合わせて、担当者が個別にご�
 // 「その他」だけを選んだときに表示する一文
 const GENERAL_SOLVE = 'IFCがオーナー様の状況に合わせて、最適なご提案をします';
 
+// 選択肢の「｜」は、スマホで改行してよい位置（画面では語句のまとまりで折り返し、文章では消す）
+const nbHtml = t => t.split('｜').map(w => `<span class="nb">${w}</span>`).join('');
+const plain = t => t.replace(/｜/g, '');
+// 現在の状況（STEP1）：仕様書v02の①。show はSTEP2に表示するお悩みの番号
 const MANAGES = [
-  { id: 'itaku',   label: '管理委託（一般管理）',     point: 8 },
-  { id: 'sublease',label: 'サブリース（一括借上）',   point: 5 },
-  { id: 'jishu',   label: '自主管理',                 point: 15 },
-  { id: 'ichibu',  label: '一部委託（集金のみなど）', point: 12 },
-  { id: 'unknown', label: 'その他・わからない',       point: 8 }
+  { id: 'new',      label: '新規で管理会社をお探し中',     point: 20, show: [1, 2, 3, 6, 8, 10, 11] },
+  { id: 'itaku',    label: '管理委託で他社と契約中',       point: 18, show: [1, 3, 4, 5, 6, 7, 9, 10, 11] },
+  { id: 'sublease', label: '他社とサブリース契約中',       point: 14, show: [4, 5, 6, 7, 9, 10, 11] },
+  { id: 'jishu',    label: '自分自身で管理中',             point: 16, show: [1, 2, 4, 8, 10, 11] },
+  { id: 'ichibu',   label: '一部委託を仲介会社に依頼中',   point: 16, show: [1, 3, 6, 7, 8, 9, 10, 11] }
 ];
-const TYPES = ['アパート', 'マンション', '戸建賃貸', 'その他'];
-const AGES = ['築5年未満', '築5〜10年', '築10〜20年', '築20〜30年', '築30年以上'];
-const UNITS = ['1〜5戸', '6〜10戸', '11〜20戸', '21〜50戸', '51戸以上'];
-// 築年数・戸数の点数（上の並び順に対応）
-const AGE_POINTS = [0, 3, 6, 10, 12];
-const UNIT_POINTS = [2, 4, 6, 8, 10];
-const AREAS = ['北海道','青森県','岩手県','宮城県','秋田県','山形県','福島県','茨城県','栃木県','群馬県','埼玉県','千葉県','東京都23区','東京都下','神奈川県','新潟県','富山県','石川県','福井県','山梨県','長野県','岐阜県','静岡県','愛知県','三重県','滋賀県','京都府','大阪府','兵庫県','奈良県','和歌山県','鳥取県','島根県','岡山県','広島県','山口県','徳島県','香川県','愛媛県','高知県','福岡県','佐賀県','長崎県','熊本県','大分県','宮崎県','鹿児島県','沖縄県'];
+// 物件種別（STEP3・点数なし）
+const TYPES = ['分譲マンション', '一棟アパート', '一棟マンション', '戸建', 'その他'];
+// 取得時期（STEP3）：仕様書v02の③
+const TIMINGS = [
+  { id: 'future',  label: 'これから購入する',     point: 18 },
+  { id: 'under5',  label: '購入してから｜5年未満',  point: 20 },
+  { id: 'over5',   label: '購入してから｜5年以上',  point: 17 },
+  { id: 'inherit', label: '相続により取得',       point: 19 }
+];
 
 const FLOW = [
   { name: 'ご相談', icon: 'chat', owner: 'お問い合わせ・<br>ご相談', ifc: '状況の確認・<br>問題点の整理' },
@@ -79,7 +92,7 @@ const FLOW = [
 ];
 
 // ---------- 入力内容 ----------
-const emptyState = () => ({ concerns: [], other: '', manage: '', type: '', age: '', units: '', area: '' });
+const emptyState = () => ({ concerns: [], other: '', manage: '', type: '', timing: '' });
 const state = emptyState();
 
 // ---------- 画面切り替え ----------
@@ -115,14 +128,14 @@ document.querySelectorAll('.steps').forEach(el => {
   el.innerHTML = html;
 });
 
-// ---------- P2 お悩み ----------
+// ---------- P3（STEP2）お悩み ----------
 const concernList = document.getElementById('concernList');
 concernList.innerHTML = CONCERNS.map(c => `
-  <label class="opt" data-id="${c.id}">
+  <label class="opt" data-id="${c.id}" data-no="${c.no}">
     <input type="checkbox" value="${c.id}">
-    <span class="mark box"></span>${ICON[c.icon]}<span>${c.label}</span>
+    <span class="mark box"></span>${ICON[c.icon]}<span>${nbHtml(c.label)}</span>
   </label>`).join('') + `
-  <label class="opt" data-id="other">
+  <label class="opt" data-id="other" data-no="11">
     <input type="checkbox" value="other">
     <span class="mark box"></span><span style="font-weight:700">その他</span>
     <input type="text" class="other-input" id="otherText" placeholder="自由入力">
@@ -136,9 +149,23 @@ concernList.addEventListener('change', e => {
     document.getElementById('otherText').value = '';
     state.other = '';
   }
-  state.concerns = [...concernList.querySelectorAll('input[type=checkbox]:checked')].map(i => i.value);
-  document.getElementById('toP3').disabled = state.concerns.length === 0;
+  updateConcerns();
 });
+function updateConcerns() {
+  state.concerns = [...concernList.querySelectorAll('input[type=checkbox]:checked')].map(i => i.value);
+  document.getElementById('toP4').disabled = state.concerns.length === 0;
+}
+// STEP1の状況に合わせて、表示するお悩みを絞り込む（表示しないお悩みは選択も外す）
+function filterConcerns() {
+  const m = MANAGES.find(x => x.id === state.manage);
+  concernList.querySelectorAll('.opt').forEach(opt => {
+    const show = !m || m.show.includes(Number(opt.dataset.no));
+    opt.hidden = !show;
+    const box = opt.querySelector('input[type=checkbox]');
+    if (!show && box.checked) { box.checked = false; opt.classList.remove('checked'); }
+  });
+  updateConcerns();
+}
 document.getElementById('otherText').addEventListener('input', e => {
   state.other = e.target.value.trim();
   const box = concernList.querySelector('input[value=other]');
@@ -147,12 +174,12 @@ document.getElementById('otherText').addEventListener('input', e => {
   if (!state.other && box.checked) { box.checked = false; box.dispatchEvent(new Event('change', { bubbles: true })); }
 });
 
-// ---------- P3 管理状況 ----------
+// ---------- P2（STEP1）現在の状況 ----------
 function radioGroup(el, items, name, onPick) {
   el.innerHTML = items.map(m => `
     <label class="opt">
       <input type="radio" name="${name}" value="${m.id ?? m}">
-      <span class="mark radio"></span><span>${m.label ?? m}</span>
+      <span class="mark radio"></span><span>${nbHtml(m.label ?? m)}</span>
     </label>`).join('');
   el.addEventListener('change', e => {
     el.querySelectorAll('.opt').forEach(o => o.classList.toggle('checked', o.querySelector('input').checked));
@@ -161,21 +188,15 @@ function radioGroup(el, items, name, onPick) {
 }
 radioGroup(document.getElementById('manageList'), MANAGES, 'manage', v => {
   state.manage = v;
-  document.getElementById('toP4').disabled = false;
+  filterConcerns();
+  document.getElementById('toP3').disabled = false;
 });
 
-// ---------- P4 物件情報 ----------
+// ---------- P4（STEP3）物件について ----------
 radioGroup(document.getElementById('typeList'), TYPES, 'ptype', v => { state.type = v; checkP4(); });
-function fillSelect(id, list) {
-  const sel = document.getElementById(id);
-  sel.insertAdjacentHTML('beforeend', list.map(v => `<option>${v}</option>`).join(''));
-  sel.addEventListener('change', () => { state[id] = sel.value; checkP4(); });
-}
-fillSelect('age', AGES);
-fillSelect('units', UNITS);
-fillSelect('area', AREAS);
+radioGroup(document.getElementById('timingList'), TIMINGS, 'timing', v => { state.timing = v; checkP4(); });
 function checkP4() {
-  document.getElementById('toP5').disabled = !(state.type && state.age && state.units && state.area);
+  document.getElementById('toP5').disabled = !(state.type && state.timing);
 }
 // 「結果を見る」→「診断中…」を約1.2秒表示してから結果へ
 document.getElementById('toP5').addEventListener('click', () => {
@@ -188,26 +209,25 @@ function renderResult() {
   const manage = MANAGES.find(m => m.id === state.manage);
   const picked = state.concerns.filter(id => id !== 'other');
 
-  // 改善可能性 ＝ 基本点20 ＋ お悩み点 ＋ 管理状況点 ＋ 築年数点 ＋ 戸数点（30〜95にそろえる）
+  const timing = TIMINGS.find(t => t.id === state.timing);
+  // スコア ＝ 現在の状況の点数 ＋ お悩みの点数（合計）＋ 取得時期の点数（30〜95にそろえる）
   const concernPoint = state.concerns.reduce((sum, id) =>
     sum + (id === 'other' ? OTHER_POINT : CONCERNS.find(x => x.id === id).point), 0);
-  const agePoint = AGE_POINTS[AGES.indexOf(state.age)];
-  const unitPoint = UNIT_POINTS[UNITS.indexOf(state.units)];
-  const score = Math.min(95, Math.max(30, 20 + concernPoint + manage.point + agePoint + unitPoint));
+  const score = Math.min(95, Math.max(30, manage.point + concernPoint + timing.point));
   // 星：30〜44=1 / 45〜59=2 / 60〜74=3 / 75〜89=4 / 90〜95=5
   const stars = score >= 90 ? 5 : score >= 75 ? 4 : score >= 60 ? 3 : score >= 45 ? 2 : 1;
 
-  const lead = state.manage === 'jishu' ? '管理のプロへの委託で' : '管理会社の変更で';
+  const lead = state.manage === 'jishu' ? '管理のプロへの委託で' : state.manage === 'new' ? 'IFCへの管理委託で' : '管理会社の変更で';
   const tail = score >= 50 ? '改善できる<br class="sp-only">可能性が高いです' : '改善できる<br class="sp-only">可能性があります';
   document.getElementById('resTitle').innerHTML = `<em>${lead}</em><br>${tail}`;
-  document.getElementById('resTitle').classList.toggle('long', state.manage === 'jishu');
+  document.getElementById('resTitle').classList.toggle('long', state.manage === 'jishu' || state.manage === 'new');
   document.getElementById('resScore').textContent = 0;
 
   const star = on => `<svg viewBox="0 0 24 24"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z" fill="${on ? 'var(--star)' : 'none'}" stroke="${on ? 'var(--star)' : '#cfd5df'}" stroke-width="1.3"/></svg>`;
   document.getElementById('resStars').innerHTML = [1, 2, 3, 4, 5].map(() => star(false)).join('');
 
   document.getElementById('resSummary').textContent =
-    `${state.area}の${state.type}（${state.age}・${state.units}）、${manage.label}の物件として診断しました。`;
+    `${state.type}（${plain(timing.label)}）、${manage.label}の物件として診断しました。`;
 
   // STEP1で選んだお悩みだけを「お悩み＋答え」のセットで並べる（選んだ順・選んだ数だけ）
   const check = '<svg class="check" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10" fill="var(--navy)"/><path d="M6 10.3l2.7 2.7L14 7.7" fill="none" stroke="#fff" stroke-width="2"/></svg>';
@@ -220,7 +240,7 @@ function renderResult() {
   } else {
     picked.forEach(id => {
       const c = CONCERNS.find(x => x.id === id);
-      html += item(`「${c.label}」への対策`, c.solve);
+      html += item(`「${plain(c.label)}」への対策`, c.solve);
     });
     if (state.concerns.includes('other')) {
       const label = state.other ? `「${escapeHtml(state.other)}」への対策` : '「その他」のお悩みへの対策';
@@ -307,7 +327,7 @@ document.getElementById('restart').addEventListener('click', () => {
   document.querySelectorAll('input[type=checkbox], input[type=radio]').forEach(i => i.checked = false);
   document.querySelectorAll('.opt').forEach(o => o.classList.remove('checked'));
   document.getElementById('otherText').value = '';
-  document.querySelectorAll('select').forEach(s => s.value = '');
+  filterConcerns();
   ['toP3', 'toP4', 'toP5'].forEach(id => document.getElementById(id).disabled = true);
   go('p1');
 });

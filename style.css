@@ -497,3 +497,14 @@ select:focus { outline: none; border-color: var(--navy); }
   .btn-start, .btn-start::before, .btn-start .arrow,
   .btn-move, .btn-move::before, .btn-move .arrow { animation: none; }
 }
+
+/* ===== v02：STEP3「物件について」（物件種別5つ・取得時期4つ）と、お悩みの絞り込み ===== */
+.opt[hidden] { display: none; }
+#typeList { grid-template-columns: repeat(3, 1fr); }
+#timingList { grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 560px) {
+  #typeList, #timingList { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 560px) {
+  #timingList { grid-template-columns: 1fr; }
+}
