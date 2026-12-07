@@ -3,7 +3,8 @@
 IFC様の賃貸管理HP向け「お悩み解決・IFC相性診断」（旧名：管理会社変更シミュレーター）のモックです。
 3つの質問に答えると、スコアと、お悩みに対するIFCのサポート内容を表示します。
 
-- 公開URL：https://kanri-simulator.vercel.app
+- 公開URL（本番・main）：https://kanri-simulator.vercel.app
+- お試しURL（v02）：https://kanri-simulator-git-v02-hmasakix.vercel.app
 - スコアと結果画面の仕様：[score-spec.md](score-spec.md)
 
 ## 画面の流れ
